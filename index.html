@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cài đặt DNS & Chứng chỉ iOS - gtienios.vn</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .config-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .config-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .config-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            padding: 25px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .dns-card .card-header {
+            background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+        }
+        
+        .cert-card .card-header {
+            background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .card-subtitle {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+            margin-bottom: 25px;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list i {
+            color: #3498db;
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .install-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            text-align: center;
+            background: linear-gradient(to right, #2c3e50, #3498db);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        
+        .install-button:hover {
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .instructions {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .instructions h2 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .step {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-size: 1.4rem;
+            color: #2c3e50;
+        }
+        
+        .step-content {
+            padding-left: 51px;
+        }
+        
+        .step-content p {
+            margin-bottom: 10px;
+        }
+        
+        .note-box {
+            background: #fff9e6;
+            border-left: 4px solid #f1c40f;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning-box {
+            background: #ffeaea;
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .faq {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .faq-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .faq-item h3 {
+            color: #3498db;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #ddd;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .file-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+        
+        @media (max-width: 768px) {
+            .config-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .instructions, .faq {
+                padding: 25px;
+            }
+            
+            .step-content {
+                padding-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-apple"></i> Cài đặt DNS & Chứng chỉ iOS</h1>
+            <p>Chặn thu hồi chứng chỉ và cài đặt chứng chỉ CA từ China Academy of Railway Sciences</p>
+        </header>
+        
+        <div class="config-cards">
+            <!-- DNS Configuration Card -->
+            <div class="config-card dns-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h2 class="card-title">DNS Chặn Thu Hồi Chứng Chỉ</h2>
+                        <p class="card-subtitle">Chặn các máy chủ thu hồi chứng chỉ Apple</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Chặn kết nối đến máy chủ OCSP Apple</li>
+                        <li><i class="fas fa-check-circle"></i> Ngăn chặn thu hồi chứng chỉ đã cài đặt</li>
+                        <li><i class="fas fa-check-circle"></i> Bảo vệ chứng chỉ khỏi bị vô hiệu hóa</li>
+                        <li><i class="fas fa-check-circle"></i> Không ảnh hưởng đến kết nối mạng khác</li>
+                    </ul>
+                    
+                    <div class="file-info">
+                        <strong>Tên file:</strong> signed_gtieniosvn.mobileconfig<br>
+                        <strong>Loại file:</strong> Cấu hình DNS iOS
+                    </div>
+                    
+                    <button class="install-button" id="installDNSBtn">
+                        <i class="fas fa-download"></i> Cài đặt DNS
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Certificate Configuration Card -->
+            <div class="config-card cert-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div>
+                        <h2 class="card-title">Chứng chỉ CA</h2>
+                        <p class="card-subtitle">China Academy of Railway Sciences</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Chứng chỉ gốc từ China Academy of Railway Sciences</li>
+                        <li><i class="fas fa-check-circle"></i> Hỗ trợ xác thực SSL/TLS</li>
+                        <li><i class="fas fa-check-circle"></i> Tương thích với các ứng dụng chuyên dụng</li>
+                        <li><i class="fas fa-check-circle"></i> Có chữ ký số hợp lệ</li>
+                    </ul>
+                    
+                    <div class="file-info">
+                        <strong>Tên file:</strong> China_Academy_of_Railway_Sciences.zip<br>
+                        <strong>Loại file:</strong> Chứng chỉ CA (nén)
+                    </div>
+                    
+                    <button class="install-button" id="installCertBtn">
+                        <i class="fas fa-download"></i> Cài đặt Chứng chỉ
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2><i class="fas fa-list-ol"></i> Hướng dẫn cài đặt từng bước</h2>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Chuẩn bị trước khi cài đặt</h3>
+                </div>
+                <div class="step-content">
+                    <p>• Đảm bảo thiết bị iOS của bạn đang chạy phiên bản 12.0 trở lên</p>
+                    <p>• Kết nối Internet ổn định (Wi-Fi khuyến nghị)</p>
+                    <p>• Pin thiết bị trên 50% để tránh gián đoạn</p>
+                    <p>• Sao lưu dữ liệu quan trọng trước khi cài đặt</p>
+                    
+                    <div class="note-box">
+                        <p><strong>Lưu ý:</strong> Nên cài đặt DNS chặn thu hồi chứng chỉ TRƯỚC khi cài đặt chứng chỉ CA.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Cài đặt DNS chặn thu hồi chứng chỉ</h3>
+                </div>
+                <div class="step-content">
+                    <p>1. Nhấn nút <strong>"Cài đặt DNS"</strong> ở trên</p>
+                    <p>2. Hệ thống sẽ mở liên kết cấu hình</p>
+                    <p>3. Trên thiết bị iOS, mở ứng dụng <strong>Cài đặt</strong></p>
+                    <p>4. Nhấn vào thông báo "Hồ sơ đã được tải xuống"</p>
+                    <p>5. Nhấn <strong>Cài đặt</strong> ở góc trên bên phải</p>
+                    <p>6. Nhập mã PIN thiết bị nếu được yêu cầu</p>
+                    <p>7. Nhấn <strong>Cài đặt</strong> lần nữa để xác nhận</p>
+                    
+                    <div class="warning-box">
+                        <p><strong>Quan trọng:</strong> DNS này sẽ chặn kết nối đến máy chủ thu hồi chứng chỉ của Apple, giúp bảo vệ chứng chỉ đã cài đặt không bị vô hiệu hóa.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Cài đặt Chứng chỉ CA</h3>
+                </div>
+                <div class="step-content">
+                    <p>1. Nhấn nút <strong>"Cài đặt Chứng chỉ"</strong> ở trên</p>
+                    <p>2. Tải file ZIP về thiết bị</p>
+                    <p>3. Giải nén file ZIP (sử dụng ứng dụng Files)</p>
+                    <p>4. Mở file chứng chỉ (.cer hoặc .mobileconfig)</p>
+                    <p>5. Làm theo hướng dẫn trên màn hình để cài đặt</p>
+                    <p>6. Vào <strong>Cài đặt → Chung → VPN & Quản lý thiết bị</strong></p>
+                    <p>7. Tìm chứng chỉ vừa cài đặt và kích hoạt</p>
+                    
+                    <div class="note-box">
+                        <p><strong>Mẹo:</strong> Sau khi cài đặt xong, khởi động lại thiết bị để đảm bảo chứng chỉ hoạt động đúng cách.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Xác minh cài đặt</h3>
+                </div>
+                <div class="step-content">
+                    <p>Để kiểm tra cài đặt đã thành công:</p>
+                    <p>• DNS: Vào <strong>Cài đặt → VPN & Mạng → DNS</strong> để xem cấu hình</p>
+                    <p>• Chứng chỉ: Vào <strong>Cài đặt → Chung → VPN & Quản lý thiết bị</strong></p>
+                    <p>• Kiểm tra các ứng dụng cần chứng chỉ có hoạt động không</p>
+                    <p>• Thử truy cập các trang web yêu cầu chứng chỉ đặc biệt</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="faq">
+            <h2><i class="far fa-question-circle"></i> Câu hỏi thường gặp</h2>
+            
+            <div class="faq-item">
+                <h3>Tại sao cần cài đặt DNS chặn thu hồi chứng chỉ?</h3>
+                <p>DNS này chặn kết nối đến các máy chủ thu hồi chứng chỉ (OCSP) của Apple, ngăn không cho hệ thống iOS kiểm tra và thu hồi chứng chỉ đã cài đặt. Điều này giúp chứng chỉ của bạn không bị vô hiệu hóa bởi Apple.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Chứng chỉ CA này dùng để làm gì?</h3>
+                <p>Chứng chỉ CA (Certificate Authority) từ China Academy of Railway Sciences cho phép thiết bị của bạn tin tưởng và xác thực các kết nối SSL/TLS được ký bởi tổ chức này. Thường dùng cho các ứng dụng chuyên ngành, hệ thống nội bộ, hoặc các dịch vụ đặc thù.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Có an toàn khi cài đặt các cấu hình này không?</h3>
+                <p>Cả hai file đều được cung cấp bởi gtienios.vn. Tuy nhiên, bạn nên:</p>
+                <p>• Chỉ cài đặt từ nguồn tin cậy</p>
+                <p>• Hiểu rõ mục đích của từng cấu hình</p>
+                <p>• Sao lưu thiết bị trước khi cài đặt</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Tôi có thể gỡ cài đặt sau này không?</h3>
+                <p>Có, bạn có thể gỡ cả hai cấu hình bất kỳ lúc nào:</p>
+                <p>• DNS: Vào <strong>Cài đặt → VPN & Mạng → DNS</strong> và xóa cấu hình</p>
+                <p>• Chứng chỉ: Vào <strong>Cài đặt → Chung → VPN & Quản lý thiết bị</strong>, chọn chứng chỉ và xóa</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Cung cấp bởi <strong>gtienios.vn</strong> • Trang này chỉ phục vụ mục đích hướng dẫn cài đặt</p>
+            <p>Liên kết DNS: <span class="file-info">https://raw.githubusercontent.com/gtieniosvn/gtienios.vn/refs/heads/main/signed_gtieniosvn.mobileconfig?token=GHSAT0AAAAAADUM5PEK6VOMECE2QC3U4BV42L7F4EA</span></p>
+            <p>Liên kết Chứng chỉ: <span class="file-info">https://raw.githubusercontent.com/gtieniosvn/gtienios.vn/refs/heads/main/China_Academy_of_Railway_Sciences.zip?token=GHSAT0AAAAAADUM5PEKS5I2XXMFPDTKTNJK2L7GBWQ</span></p>
+            <p style="margin-top: 15px;"><i class="fas fa-info-circle"></i> Đảm bảo bạn hiểu rõ mục đích của từng cấu hình trước khi cài đặt</p>
+        </footer>
+    </div>
+
+    <script>
+        // DNS Configuration Link
+        const dnsLink = 'https://raw.githubusercontent.com/gtieniosvn/gtienios.vn/refs/heads/main/signed_gtieniosvn.mobileconfig?token=GHSAT0AAAAAADUM5PEK6VOMECE2QC3U4BV42L7F4EA';
+        
+        // Certificate Configuration Link
+        const certLink = 'https://raw.githubusercontent.com/gtieniosvn/gtienios.vn/refs/heads/main/China_Academy_of_Railway_Sciences.zip?token=GHSAT0AAAAAADUM5PEKS5I2XXMFPDTKTNJK2L7GBWQ';
+        
+        // DNS Install Button
+        document.getElementById('installDNSBtn').addEventListener('click', function() {
+            if (confirm('Bạn sắp cài đặt DNS chặn thu hồi chứng chỉ. Điều này sẽ chặn kết nối đến máy chủ OCSP của Apple. Tiếp tục?')) {
+                window.open(dnsLink, '_blank');
+                
+                // Show detailed instructions
+                setTimeout(() => {
+                    alert('HƯỚNG DẪN CÀI ĐẶT DNS:\n\n' +
+                          '1. Trên thiết bị iOS, mở ứng dụng "Cài đặt"\n' +
+                          '2. Nhấn vào thông báo "Hồ sơ đã được tải xuống" ở đầu màn hình\n' +
+                          '3. Nhấn "Cài đặt" ở góc trên bên phải\n' +
+                          '4. Nhập mã PIN thiết bị nếu được yêu cầu\n' +
+                          '5. Nhấn "Cài đặt" lần nữa để xác nhận\n\n' +
+                          'DNS này sẽ chặn các máy chủ thu hồi chứng chỉ Apple.');
+                }, 500);
+            }
+        });
+        
+        // Certificate Install Button
+        document.getElementById('installCertBtn').addEventListener('click', function() {
+            if (confirm('Bạn sắp tải chứng chỉ CA từ China Academy of Railway Sciences. File này ở dạng ZIP và cần giải nén trước khi cài đặt. Tiếp tục?')) {
+                window.open(certLink, '_blank');
+                
+                // Show detailed instructions
+                setTimeout(() => {
+                    alert('HƯỚNG DẪN CÀI ĐẶT CHỨNG CHỈ:\n\n' +
+                          '1. Tải file ZIP về thiết bị iOS\n' +
+                          '2. Mở ứng dụng "Files" và tìm file ZIP vừa tải\n' +
+                          '3. Nhấn giữ file ZIP và chọn "Giải nén"\n' +
+                          '4. Mở file chứng chỉ (.cer) đã giải nén\n' +
+                          '5. Làm theo hướng dẫn trên màn hình để cài đặt\n' +
+                          '6. Vào Cài đặt → Chung → VPN & Quản lý thiết bị\n' +
+                          '7. Tìm chứng chỉ vừa cài đặt và bật tin cậy\n\n' +
+                          'Chứng chỉ này cho phép thiết bị tin tưởng các kết nối được ký bởi China Academy of Railway Sciences.');
+                }, 500);
+            }
+        });
+        
+        // Add hover effects to cards
+        const cards = document.querySelectorAll('.config-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+                this.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.15)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.1)';
+            });
+        });
+        
+        // Add animation to step numbers when scrolling
+        const observerOptions = {
+            threshold: 0.2
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.transform = 'scale(1.2)';
+                    entry.target.style.backgroundColor = '#e74c3c';
+                    
+                    setTimeout(() => {
+                        entry.target.style.transform = 'scale(1)';
+                        entry.target.style.backgroundColor = '#3498db';
+                    }, 300);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all step numbers
+        document.querySelectorAll('.step-number').forEach(step => {
+            observer.observe(step);
+        });
+    </script>
+</body>
+</html>
